@@ -38,8 +38,9 @@ Technical page for tracking the status of the changes introduced in the fork in 
 * Added virtual method Node::isOccluderNode -- adapted commit (which adds asOccluderNode) is only present in master and not OpenSceneGraph-3.6 branch, but should probably go there anyway
 * Float quat/matrix/plane usage -- obviously can't be upstreamed
 
-**Things that should be cherry-picked/done in case we're unable to use 3.6.5**
+**Things that should be cherry-picked/done particularly in case we're unable to use 3.6.5**
 * TGA reader improvements -- Robert fixed its memory leaks AnyOldName3 introduced that we still have and then AnyOldName3 extended its support to all known TGA formats
 * DDS palette indexed pixel format reading support -- we still want to have it to improve mod compatibility.
 * Maybe see if we can make cluster culling callback configurable to fix its behavior on our RTT cameras
+* Rebase 3.4 branch against 3.4.1 stable release or just upstream 3.4 branch proper -- currently it's based on a RC revision
 * Probably a lot more things, I'll ask around
