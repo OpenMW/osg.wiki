@@ -1,4 +1,4 @@
-Technical page for tracking the status of the changes introduced in the fork in hopes to update it to 3.6.4 in future.
+Technical page for tracking the status of the changes introduced in the fork in hopes to update it to 3.6.5 in future.
 
 **Present upstream or was cherry-picked from there**
 * getGLExtensionFuncPtr: support gl4es wrapper on Android.
@@ -26,14 +26,20 @@ Technical page for tracking the status of the changes introduced in the fork in 
 * Fix bug in osgFX::Effect introduced by 94dc5b1  -- same commit
 * Build with Qt4 by default, if available, rather than Qt5 -- redundant since there's no osgqt in 3.6
 * Remove thread affinity setting in ViewerBase -- 3.6 feature that works around the issue is used now from the side of OpenMW
+* Disable COMPILE_WITH_SHADOW_OCCLUSION_CULLING by default -- rejected as a part of mp3butcher's changes and we kind of need it for a cool thing based on it by bzzt
+* Extended checks for COMPILE_WITH_SHADOW_OCCLUSION_CULLING -- same, and unnecessary if we explicitly need to have shadow occlusion culling
 
 **Uncertain**
 * Don't mess with the cmake defaults for build postfixes + Added back "d" postfix for debug builds -- I dunno if it's that important
+* osgParticle: dynamically allocate _particles -- removing vertex arrays breaks mp3butcher's shader-based particles
 
 **Potentially useful**
-* Disable COMPILE_WITH_SHADOW_OCCLUSION_CULLING by default -- rejected as a part of mp3butcher's changes, but could still be useful
-* Extended checks for COMPILE_WITH_SHADOW_OCCLUSION_CULLING -- same
 * Remove dynamic_cast's in UpdateVisitor::apply(Drawable&) -- it's that same old "backwards compatibility breaking" commit
-* Added virtual method Node::isOccluderNode -- adapted commit is only present in master and not OpenSceneGraph-3.6 branch
+* Added virtual method Node::isOccluderNode -- adapted commit (which adds asOccluderNode) is only present in master and not OpenSceneGraph-3.6 branch, but should probably go there anyway
 * Float quat/matrix/plane usage -- obviously can't be upstreamed
-* osgParticle: dynamically allocate _particles -- nothing happened with it so far
+
+**Things that should be cherry-picked/done in case we're unable to use 3.6.5**
+* TGA reader improvements -- Robert fixed its memory leaks AnyOldName3 introduced that we still have and then AnyOldName3 extended its support to all known TGA formats
+* DDS palette indexed pixel format reading support -- we still want to have it to improve mod compatibility.
+* Maybe see if we can make cluster culling callback configurable to fix its behavior on our RTT cameras
+* Probably a lot more things, I'll ask around
